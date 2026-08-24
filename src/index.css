@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+/*
+  Maxoto brand theme — sampled from the supplied logo + campaign artwork
+  (public/brand/Maxoto Logo.png, public/brand/theme.png). Dark, high-contrast,
+  performance-automotive: near-black surfaces, red (#ED222D) accent, condensed
+  uppercase headings. Components use Tailwind classes like bg-brand-primary /
+  text-brand-text, never hardcoded colors, so a future refresh only touches
+  this file.
+*/
+:root {
+  --brand-primary: #ed222d;
+  --brand-primary-hover: #c81b24;
+  --brand-accent: #ed222d;
+  --brand-accent-hover: #c81b24;
+  --brand-bg: #000000;
+  --brand-surface: #161616;
+  --brand-surface-2: #1c1c1c;
+  --brand-border: #272727;
+  --brand-text: #f2f2f2;
+  --brand-text-muted: #888888;
+  --brand-success: #10b981;
+  --brand-danger: #f87171;
+  --brand-font: "Poppins", system-ui, -apple-system, sans-serif;
+  --brand-font-heading: "Oswald", system-ui, -apple-system, sans-serif;
+  --brand-radius: 0.5rem;
+}
+
+@theme inline {
+  --color-brand-primary: var(--brand-primary);
+  --color-brand-primary-hover: var(--brand-primary-hover);
+  --color-brand-accent: var(--brand-accent);
+  --color-brand-accent-hover: var(--brand-accent-hover);
+  --color-brand-bg: var(--brand-bg);
+  --color-brand-surface: var(--brand-surface);
+  --color-brand-surface-2: var(--brand-surface-2);
+  --color-brand-border: var(--brand-border);
+  --color-brand-text: var(--brand-text);
+  --color-brand-text-muted: var(--brand-text-muted);
+  --color-brand-success: var(--brand-success);
+  --color-brand-danger: var(--brand-danger);
+  --font-brand: var(--brand-font);
+  --font-brand-heading: var(--brand-font-heading);
+  --radius-brand: var(--brand-radius);
+}
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  background-color: var(--brand-bg);
+  color: var(--brand-text);
+  font-family: var(--brand-font);
+}
+
+@layer components {
+  .input {
+    @apply w-full rounded-brand border border-brand-border bg-brand-surface-2 px-3 py-2 text-brand-text outline-none transition-colors placeholder:text-brand-text-muted focus:border-brand-primary;
+  }
+
+  /* Larger variant used only on the public booking form, kept separate so
+     admin screens (login, dashboard) stay at the normal compact size. */
+  .input-lg {
+    @apply px-4 py-3 text-lg;
+  }
+
+  .heading-brand {
+    @apply font-brand-heading uppercase tracking-wide;
+  }
+
+  /* Angled corner-cuts, echoing the winged logo mark — used instead of
+     uniform rounded-xl cards so panels read as "engineered", not templated. */
+  .panel-cut {
+    clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
+  }
+
+  .cut-corner {
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+  }
+
+  .section-label {
+    @apply flex items-center gap-2 text-brand-text-muted;
+  }
+  .section-label::before {
+    content: '';
+    @apply h-2.5 w-2.5 border-b-2 border-r-2 border-brand-primary;
+    transform: rotate(-45deg);
+  }
+}
